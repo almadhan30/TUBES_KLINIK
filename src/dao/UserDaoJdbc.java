@@ -14,12 +14,17 @@ public class UserDaoJdbc implements UserDao {
 
     @Override
     public User authenticate(String username, String plainPassword) throws SQLException {
-        User user = findByUsername(username);
-        if (user == null) {
-            return null;
-        }
-        boolean valid = PasswordUtil.verifyPassword(plainPassword, user.getPasswordHash());
-        return valid ? user : null;
+    User user = findByUsername(username);
+    if (user == null) {
+        return null;
+    }
+
+    if (!user.isActive()) {
+        return null;
+    }
+
+    boolean valid = PasswordUtil.verifyPassword(plainPassword, user.getPasswordHash());
+    return valid ? user : null;
     }
 
     @Override
