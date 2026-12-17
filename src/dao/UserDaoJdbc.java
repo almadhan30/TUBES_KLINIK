@@ -24,7 +24,7 @@ public class UserDaoJdbc implements UserDao {
 
     @Override
     public User findByUsername(String username) throws SQLException {
-        String sql = "SELECT id, username, password_hash, nama_lengkap, role, is_active FROM users WHERE username = ? LIMIT 1";
+        String sql = "SELECT id, username, password_hash, nama_lengkap, role, aktif FROM users WHERE username = ? LIMIT 1";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
@@ -39,7 +39,7 @@ public class UserDaoJdbc implements UserDao {
 
     @Override
     public List<User> findAll() throws SQLException {
-        String sql = "SELECT id, username, password_hash, nama_lengkap, role, is_active FROM users ORDER BY id ASC";
+        String sql = "SELECT id, username, password_hash, nama_lengkap, role, aktif FROM users ORDER BY id ASC";
         List<User> users = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -53,7 +53,7 @@ public class UserDaoJdbc implements UserDao {
 
     @Override
     public boolean insert(User user, String plainPassword) throws SQLException {
-        String sql = "INSERT INTO users (username, password_hash, nama_lengkap, role, is_active) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO users (username, password_hash, nama_lengkap, role, aktif) VALUES (?, ?, ?, ?, ?)";
         String hashedPassword = PasswordUtil.hashPassword(plainPassword);
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -68,7 +68,7 @@ public class UserDaoJdbc implements UserDao {
 
     @Override
     public boolean update(User user) throws SQLException {
-        String sql = "UPDATE users SET username = ?, nama_lengkap = ?, role = ?, is_active = ? WHERE id = ?";
+        String sql = "UPDATE users SET username = ?, nama_lengkap = ?, role = ?, aktif = ? WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, user.getUsername());
@@ -99,7 +99,7 @@ public class UserDaoJdbc implements UserDao {
         user.setPasswordHash(rs.getString("password_hash"));
         user.setNamaLengkap(rs.getString("nama_lengkap"));
         user.setRole(rs.getString("role"));
-        user.setActive(rs.getBoolean("is_active"));
+        user.setActive(rs.getBoolean("aktif"));
         return user;
     }
 }
