@@ -3,12 +3,24 @@ package util;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
 
 public class DatabaseConnection {
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/klinik_pratama?useSSL=false&serverTimezone=Asia/Jakarta&allowPublicKeyRetrieval=true";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final Properties properties = new Properties();
+
+    static {
+        try (FileInputStream input = new FileInputStream("config/db.properties")) {
+            properties.load(input);
+        } catch (IOException e) {
+            throw new ExceptionInInitializerError(
+                    "Gagal membaca config/db.properties: " + e.getMessage());
+        }
+    }
+    private static final String URL = properties.getProperty("db.url");
+    private static final String USER = properties.getProperty("db.username");
+    private static final String PASSWORD = properties.getProperty("db.password", "");
 
     private DatabaseConnection() {
     }
