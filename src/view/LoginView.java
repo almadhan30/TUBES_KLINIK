@@ -54,6 +54,7 @@ public class LoginView extends JFrame {
     }
 
     private void prosesLogin() {
+        System.out.println("Tombol LOGIN ditekan");
         String username = txtUsername.getText().trim();
         String password = new String(txtPassword.getPassword());
 
@@ -67,11 +68,16 @@ public class LoginView extends JFrame {
         try {
             UserDaoJdbc userDao = new UserDaoJdbc();
             User user = userDao.authenticate(username, password);
+            System.out.println("Proses autentikasi selesai");
 
             if (user != null) {
                 JOptionPane.showMessageDialog(
                         this,
                         "Login berhasil. Selamat datang, " + user.getNamaLengkap());
+
+                new DashboardView(user).setVisible(true);
+                dispose();
+
             } else {
                 JOptionPane.showMessageDialog(
                         this,
