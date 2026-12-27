@@ -1,11 +1,6 @@
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
-import java.awt.Font;
 import view.LoginView;
-import util.PasswordUtil;
 
 public class Main {
 
@@ -19,8 +14,6 @@ public class Main {
             }
 
             new LoginView().setVisible(true);
-
-            System.out.println(PasswordUtil.hashPassword("Admin123!"));
         });
     }
 }
