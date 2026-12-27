@@ -3,6 +3,7 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 import model.User;
+import report.ReportView;
 
 public class DashboardView extends JFrame {
 
@@ -31,7 +32,7 @@ public class DashboardView extends JFrame {
         if ("ADMIN".equalsIgnoreCase(user.getRole())) {
             tambahTombol(menu, "Data Pasien", new PasienView());
             tambahTombol(menu, "Pendaftaran", new PendaftaranView());
-            tambahTombol(menu, "Laporan", null);
+            tambahTombol(menu, "Laporan", new ReportView());
         } else if ("RESEPSIONIS".equalsIgnoreCase(user.getRole())) {
             tambahTombol(menu, "Data Pasien", new PasienView());
             tambahTombol(menu, "Pendaftaran", new PendaftaranView());
