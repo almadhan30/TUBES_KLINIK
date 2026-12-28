@@ -37,7 +37,11 @@ public class DashboardView extends JFrame {
             tambahTombol(menu, "Data Pasien", new PasienView());
             tambahTombol(menu, "Pendaftaran", new PendaftaranView());
         } else if ("DOKTER".equalsIgnoreCase(user.getRole())) {
-            tambahTombol(menu, "Pemeriksaan", null);
+            String dokterUsername = (user.getUsername() == null || user.getUsername().isBlank())
+                    ? "dokter01"
+                    : user.getUsername();
+            tambahTombolAksi(menu, "Pemeriksaan",
+                    () -> new PemeriksaanDokterView(dokterUsername).setVisible(true));
         }
 
         JButton btnLogout = new JButton("Logout");
@@ -55,10 +59,7 @@ public class DashboardView extends JFrame {
     }
 
     private void tambahTombol(JPanel panel, String nama, JFrame halaman) {
-        JButton tombol = new JButton(nama);
-        tombol.setFont(new Font("Arial", Font.BOLD, 14));
-
-        tombol.addActionListener(e -> {
+        tambahTombolAksi(panel, nama, () -> {
             if (halaman != null) {
                 halaman.setVisible(true);
             } else {
@@ -67,7 +68,12 @@ public class DashboardView extends JFrame {
                         "Fitur " + nama + " belum tersedia.");
             }
         });
+    }
 
+    private void tambahTombolAksi(JPanel panel, String nama, Runnable aksi) {
+        JButton tombol = new JButton(nama);
+        tombol.setFont(new Font("Arial", Font.BOLD, 14));
+        tombol.addActionListener(e -> aksi.run());
         panel.add(tombol);
     }
 }
