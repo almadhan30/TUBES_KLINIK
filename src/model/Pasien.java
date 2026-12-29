@@ -2,6 +2,7 @@ package model;
 
 import java.sql.Date;
 
+/** Model data pasien. Satu objek mewakili satu baris tabel pasien. */
 public class Pasien {
     private int idPasien;
     private String nik;
