@@ -18,6 +18,7 @@ import model.Pasien;
 import model.Pendaftaran;
 import model.User;
 
+/** Tampilan Swing untuk mendaftarkan pasien dan mengubah status pendaftaran. */
 public class PendaftaranView extends JFrame {
     private final PendaftaranDao pendaftaranDao = new PendaftaranDaoJdbc();
     private final PasienDao pasienDao = new PasienDaoImpl();
