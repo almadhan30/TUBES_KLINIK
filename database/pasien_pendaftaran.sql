@@ -1,3 +1,4 @@
+-- Tabel pasien dan pendaftaran (modul Miftah). Jalankan setelah schema.sql.
 USE klinik_pratama;
 
 CREATE TABLE IF NOT EXISTS pasien (
