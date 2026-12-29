@@ -9,6 +9,7 @@ import java.util.List;
 import model.Pasien;
 import util.DatabaseConnection;
 
+/** Implementasi PasienDao memakai JDBC dan PreparedStatement ke tabel pasien. */
 public class PasienDaoImpl implements PasienDao {
 
     @Override
