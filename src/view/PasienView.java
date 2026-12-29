@@ -16,6 +16,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.Pasien;
 
+/** Tampilan Swing untuk mengelola data pasien: tambah, ubah, hapus, cari. */
 public class PasienView extends JFrame {
     private final PasienDao pasienDao = new PasienDaoImpl();
     private List<Pasien> data = new ArrayList<>();
