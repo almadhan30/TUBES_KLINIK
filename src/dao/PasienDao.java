@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 import model.Pasien;
 
+/** Kontrak operasi data pasien: tampil, cari, tambah, ubah, hapus. */
 public interface PasienDao {
 
     List<Pasien> findAll() throws SQLException;
