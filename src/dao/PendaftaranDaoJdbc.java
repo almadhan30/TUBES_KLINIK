@@ -10,6 +10,7 @@ import java.util.List;
 import model.Pendaftaran;
 import util.DatabaseConnection;
 
+/** Implementasi PendaftaranDao memakai JDBC ke tabel pendaftaran. */
 public class PendaftaranDaoJdbc implements PendaftaranDao {
 
     @Override
