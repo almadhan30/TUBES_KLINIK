@@ -2,6 +2,7 @@ package model;
 
 import java.util.Date;
 
+/** Model data pendaftaran. Menghubungkan pasien dan petugas yang melayani. */
 public class Pendaftaran {
     private int idPendaftaran;
     private int idPasien;
