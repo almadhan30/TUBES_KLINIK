@@ -81,8 +81,6 @@ public class LoginView extends JFrame {
                 new DashboardView(user).setVisible(true);
                 dispose();
 
-                new MenuView().setVisible(true);
-                dispose();
 
             } else {
                 JOptionPane.showMessageDialog(
