@@ -85,6 +85,9 @@ public class LoginView extends JFrame {
                 JOptionPane.showMessageDialog(
                         this,
                         "Username atau password salah!");
+
+                txtPassword.setText("");
+                txtPassword.requestFocusInWindow();
             }
 
         } catch (SQLException e) {
