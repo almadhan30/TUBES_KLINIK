@@ -37,6 +37,12 @@ public class DashboardView extends JFrame {
 
             tambahTombolAksi(menu, "Pendaftaran",
                     () -> new PendaftaranView(user).setVisible(true));
+            tambahTombolAksi(menu, "Data Obat",
+                    () -> new ObatView().setVisible(true));
+            tambahTombolAksi(menu, "Resep",
+                    () -> new ResepView().setVisible(true));
+            tambahTombolAksi(menu, "Pembayaran",
+                    () -> new PembayaranView().setVisible(true));
             tambahTombol(menu, "Laporan", new ReportView());
 
             // Menu khusus RESEPSIONIS
@@ -44,7 +50,8 @@ public class DashboardView extends JFrame {
 
             tambahTombolAksi(menu, "Data Pasien",
                     () -> new PasienView(user).setVisible(true));
-
+            tambahTombolAksi(menu, "Pendaftaran",
+                    () -> new PendaftaranView(user).setVisible(true));
             tambahTombolAksi(menu, "Pendaftaran",
                     () -> new PendaftaranView(user).setVisible(true));
 
@@ -56,8 +63,11 @@ public class DashboardView extends JFrame {
                     : user.getUsername();
 
             tambahTombolAksi(menu, "Pemeriksaan", () -> {
-
                 new PemeriksaanDokterView(dokterUsername).setVisible(true);
+            tambahTombolAksi(menu, "Resep",
+                    () -> new ResepView().setVisible(true));
+            tambahTombolAksi(menu, "Data Obat",
+                    () -> new ObatView().setVisible(true));
             });
         }
 
