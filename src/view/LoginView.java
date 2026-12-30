@@ -50,11 +50,13 @@ public class LoginView extends JFrame {
 
         btnLogin.addActionListener(e -> prosesLogin());
 
+        // Menjadikan tombol LOGIN sebagai tombol default
+        getRootPane().setDefaultButton(btnLogin);
+
         add(panel);
     }
 
     private void prosesLogin() {
-        System.out.println("Tombol LOGIN ditekan");
         String username = txtUsername.getText().trim();
         String password = new String(txtPassword.getPassword());
 
@@ -68,12 +70,13 @@ public class LoginView extends JFrame {
         try {
             UserDaoJdbc userDao = new UserDaoJdbc();
             User user = userDao.authenticate(username, password);
-            System.out.println("Proses autentikasi selesai");
 
             if (user != null) {
                 JOptionPane.showMessageDialog(
                         this,
                         "Login berhasil. Selamat datang, " + user.getNamaLengkap());
+
+                txtPassword.setText("");
 
                 new DashboardView(user).setVisible(true);
                 dispose();
@@ -85,12 +88,17 @@ public class LoginView extends JFrame {
                 JOptionPane.showMessageDialog(
                         this,
                         "Username atau password salah!");
+
+                txtPassword.setText("");
+                txtPassword.requestFocusInWindow();
             }
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Terjadi kesalahan database: " + e.getMessage());
+                    "Tidak dapat terhubung ke database. Silakan coba kembali.",
+                    "Kesalahan Database",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
