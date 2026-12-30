@@ -50,6 +50,9 @@ public class LoginView extends JFrame {
 
         btnLogin.addActionListener(e -> prosesLogin());
 
+        // Menjadikan tombol LOGIN sebagai tombol default
+        getRootPane().setDefaultButton(btnLogin);
+
         add(panel);
     }
 
