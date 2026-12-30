@@ -9,10 +9,9 @@ import util.DatabaseConnection;
 public class PembayaranDao {
 
     public List<Pembayaran> findAll() throws SQLException {
-        String sql = "SELECT b.*, p.nama_pasien FROM pembayaran b "
+        String sql = "SELECT b.*, m.nama_pasien FROM pembayaran b "
                 + "JOIN resep r ON r.id_resep = b.id_resep "
-                + "JOIN pendaftaran d ON d.id_pendaftaran = r.id_pendaftaran "
-                + "JOIN pasien p ON p.id_pasien = d.id_pasien ORDER BY b.id_pembayaran";
+                + "JOIN pemeriksaan m ON m.id = r.id_pemeriksaan ORDER BY b.id_pembayaran";
         List<Pembayaran> daftar = new ArrayList<>();
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);

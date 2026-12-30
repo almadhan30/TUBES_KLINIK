@@ -17,6 +17,7 @@ import model.Resep;
 public class ResepView extends JFrame {
     private final ResepDao resepDao = new ResepDao();
     private final List<Integer> idDaftar = new ArrayList<>();
+    private final List<String> keterangan = new ArrayList<>();
     private Resep resep = new Resep();
 
     private final JComboBox<String> cmbDaftar = new JComboBox<>();
@@ -39,7 +40,7 @@ public class ResepView extends JFrame {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
         JPanel form = new JPanel(new GridLayout(0, 2, 5, 5));
-        form.add(new JLabel("Pendaftaran"));
+        form.add(new JLabel("Pemeriksaan"));
         form.add(cmbDaftar);
         form.add(new JLabel("Hasil Pemeriksaan"));
         form.add(txtHasil);
@@ -65,6 +66,8 @@ public class ResepView extends JFrame {
         add(new JScrollPane(tabel), BorderLayout.CENTER);
         add(bawah, BorderLayout.SOUTH);
 
+        txtHasil.setEditable(false);
+        cmbDaftar.addActionListener(e -> tampilKeterangan());
         btnTambah.addActionListener(e -> tambahObat());
         btnHapus.addActionListener(e -> {
             int i = tabel.getSelectedRow();
@@ -81,10 +84,13 @@ public class ResepView extends JFrame {
         try {
             cmbDaftar.removeAllItems();
             idDaftar.clear();
-            for (Map.Entry<Integer, String> d : resepDao.pendaftaranTanpaResep().entrySet()) {
+            keterangan.clear();
+            for (Map.Entry<Integer, String[]> d : resepDao.pemeriksaanTanpaResep().entrySet()) {
                 idDaftar.add(d.getKey());
-                cmbDaftar.addItem(d.getValue());
+                keterangan.add(d.getValue()[1]);
+                cmbDaftar.addItem(d.getValue()[0]);
             }
+            tampilKeterangan();
             cmbObat.removeAllItems();
             for (Obat o : new ObatDao().findAll()) {
                 cmbObat.addItem(o);
@@ -93,6 +99,12 @@ public class ResepView extends JFrame {
         } catch (SQLException e) {
             pesan(e.getMessage());
         }
+    }
+
+    private void tampilKeterangan() {
+        int i = cmbDaftar.getSelectedIndex();
+        txtHasil.setText(i >= 0 && i < keterangan.size() ? keterangan.get(i) : "");
+        txtHasil.setToolTipText(txtHasil.getText());
     }
 
     private void tambahObat() {
@@ -138,18 +150,15 @@ public class ResepView extends JFrame {
 
     private void simpan() {
         int i = cmbDaftar.getSelectedIndex();
-        String hasil = txtHasil.getText().trim();
-        if (i < 0 || hasil.isEmpty() || !bacaBiaya()) {
-            pesan("Lengkapi pendaftaran, hasil pemeriksaan, dan biaya.");
+        if (i < 0 || !bacaBiaya()) {
+            pesan("Pilih pemeriksaan dan isi biaya dengan benar.");
             return;
         }
-        resep.setIdPendaftaran(idDaftar.get(i));
-        resep.setHasilPemeriksaan(hasil);
+        resep.setIdPemeriksaan(idDaftar.get(i));
         try {
             resepDao.simpan(resep);
             pesan("Resep tersimpan. Total tagihan: Rp" + resep.getTotal());
             resep = new Resep();
-            txtHasil.setText("");
             muat();
         } catch (SQLException e) {
             pesan("Gagal menyimpan: " + e.getMessage());

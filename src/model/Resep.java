@@ -4,15 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Resep {
-    private int idPendaftaran;
-    private String hasilPemeriksaan;
+    private int idPemeriksaan;
     private long biayaPemeriksaan;
     private final List<DetailResep> details = new ArrayList<>();
 
-    public int getIdPendaftaran() { return idPendaftaran; }
-    public void setIdPendaftaran(int id) { this.idPendaftaran = id; }
-    public String getHasilPemeriksaan() { return hasilPemeriksaan; }
-    public void setHasilPemeriksaan(String hasil) { this.hasilPemeriksaan = hasil; }
+    public int getIdPemeriksaan() { return idPemeriksaan; }
+    public void setIdPemeriksaan(int id) { this.idPemeriksaan = id; }
     public long getBiayaPemeriksaan() { return biayaPemeriksaan; }
     public void setBiayaPemeriksaan(long biaya) { this.biayaPemeriksaan = biaya; }
     public List<DetailResep> getDetails() { return details; }

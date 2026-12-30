@@ -9,18 +9,20 @@ import util.DatabaseConnection;
 
 public class ResepDao {
 
-    // Pendaftaran yang belum punya resep: id -> label
-    public Map<Integer, String> pendaftaranTanpaResep() throws SQLException {
-        String sql = "SELECT d.id_pendaftaran, p.nama_pasien, d.keluhan_awal FROM pendaftaran d "
-                + "JOIN pasien p ON p.id_pasien = d.id_pasien "
-                + "LEFT JOIN resep r ON r.id_pendaftaran = d.id_pendaftaran "
-                + "WHERE r.id_resep IS NULL ORDER BY d.id_pendaftaran";
-        Map<Integer, String> hasil = new LinkedHashMap<>();
+    // Pemeriksaan yang belum punya resep: id -> {label, keterangan}
+    public Map<Integer, String[]> pemeriksaanTanpaResep() throws SQLException {
+        String sql = "SELECT m.* FROM pemeriksaan m LEFT JOIN resep r ON r.id_pemeriksaan = m.id "
+                + "WHERE r.id_resep IS NULL ORDER BY m.id";
+        Map<Integer, String[]> hasil = new LinkedHashMap<>();
         try (Connection c = DatabaseConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                hasil.put(rs.getInt(1), "#" + rs.getInt(1) + " " + rs.getString(2) + " - " + rs.getString(3));
+                String resepDokter = rs.getString("resep_obat");
+                hasil.put(rs.getInt("id"), new String[]{
+                    rs.getString("kode_pendaftaran") + " - " + rs.getString("nama_pasien"),
+                    "Diagnosa: " + rs.getString("diagnosa") + " | Resep dokter: "
+                            + (resepDokter == null ? "-" : resepDokter)});
             }
         }
         return hasil;
@@ -33,11 +35,10 @@ public class ResepDao {
             try {
                 int idResep;
                 try (PreparedStatement ps = c.prepareStatement(
-                        "INSERT INTO resep (id_pendaftaran, hasil_pemeriksaan, biaya_pemeriksaan) VALUES (?, ?, ?)",
+                        "INSERT INTO resep (id_pemeriksaan, biaya_pemeriksaan) VALUES (?, ?)",
                         Statement.RETURN_GENERATED_KEYS)) {
-                    ps.setInt(1, resep.getIdPendaftaran());
-                    ps.setString(2, resep.getHasilPemeriksaan());
-                    ps.setLong(3, resep.getBiayaPemeriksaan());
+                    ps.setInt(1, resep.getIdPemeriksaan());
+                    ps.setLong(2, resep.getBiayaPemeriksaan());
                     ps.executeUpdate();
                     try (ResultSet rs = ps.getGeneratedKeys()) {
                         rs.next();
@@ -55,8 +56,6 @@ public class ResepDao {
                 }
                 update(c, "INSERT INTO pembayaran (id_resep, biaya_obat, biaya_pemeriksaan, total) VALUES (?, ?, ?, ?)",
                         idResep, resep.getBiayaObat(), resep.getBiayaPemeriksaan(), resep.getTotal());
-                update(c, "UPDATE pendaftaran SET status = 'Selesai' WHERE id_pendaftaran = ?",
-                        resep.getIdPendaftaran());
                 c.commit();
             } catch (SQLException e) {
                 c.rollback();
@@ -68,11 +67,11 @@ public class ResepDao {
     public String rincian(int idResep) throws SQLException {
         StringBuilder teks = new StringBuilder();
         try (Connection c = DatabaseConnection.getConnection()) {
-            try (PreparedStatement ps = c.prepareStatement("SELECT hasil_pemeriksaan FROM resep WHERE id_resep = ?")) {
+            try (PreparedStatement ps = c.prepareStatement("SELECT m.diagnosa FROM resep r JOIN pemeriksaan m ON m.id = r.id_pemeriksaan WHERE r.id_resep = ?")) {
                 ps.setInt(1, idResep);
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
-                        teks.append("Hasil pemeriksaan: ").append(rs.getString(1)).append("\n\n");
+                        teks.append("Diagnosa: ").append(rs.getString(1)).append("\n\n");
                     }
                 }
             }
