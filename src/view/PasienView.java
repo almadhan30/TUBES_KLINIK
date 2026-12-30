@@ -15,6 +15,7 @@ import java.util.Objects;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import model.Pasien;
+import model.User;
 
 /** Tampilan Swing untuk mengelola data pasien: tambah, ubah, hapus, cari. */
 public class PasienView extends JFrame {
@@ -24,13 +25,13 @@ public class PasienView extends JFrame {
     private final JTextField txtNik = new JTextField();
     private final JTextField txtNama = new JTextField();
     private final JTextField txtTanggal = new JTextField();
-    private final JComboBox<String> cmbJk = new JComboBox<>(new String[]{"L", "P"});
+    private final JComboBox<String> cmbJk = new JComboBox<>(new String[] { "L", "P" });
     private final JTextField txtAlamat = new JTextField();
     private final JTextField txtTelepon = new JTextField();
     private final JTextField txtCari = new JTextField(20);
 
     private final DefaultTableModel model = new DefaultTableModel(
-            new String[]{"ID", "NIK", "Nama", "Tgl Lahir", "JK", "Alamat", "Telepon"}, 0) {
+            new String[] { "ID", "NIK", "Nama", "Tgl Lahir", "JK", "Alamat", "Telepon" }, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
@@ -38,7 +39,21 @@ public class PasienView extends JFrame {
     };
     private final JTable tabel = new JTable(model);
 
-    public PasienView() {
+    public PasienView(User user) {
+        if (user == null ||
+                (!"ADMIN".equalsIgnoreCase(user.getRole())
+                        && !"RESEPSIONIS".equalsIgnoreCase(user.getRole()))) {
+
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Anda tidak memiliki hak akses ke halaman Data Pasien.",
+                    "Akses Ditolak",
+                    JOptionPane.WARNING_MESSAGE);
+
+            dispose();
+            return;
+        }
+
         setTitle("Data Pasien - Klinik Pratama");
         setSize(850, 550);
         setLocationRelativeTo(null);
@@ -96,8 +111,8 @@ public class PasienView extends JFrame {
             data = pasienDao.search(txtCari.getText().trim());
             model.setRowCount(0);
             for (Pasien p : data) {
-                model.addRow(new Object[]{p.getIdPasien(), p.getNik(), p.getNama(),
-                    p.getTanggalLahir(), p.getJenisKelamin(), p.getAlamat(), p.getNoTelepon()});
+                model.addRow(new Object[] { p.getIdPasien(), p.getNik(), p.getNama(),
+                        p.getTanggalLahir(), p.getJenisKelamin(), p.getAlamat(), p.getNoTelepon() });
             }
         } catch (SQLException e) {
             pesan("Gagal mengambil data: " + e.getMessage());
@@ -225,8 +240,4 @@ public class PasienView extends JFrame {
         JOptionPane.showMessageDialog(this, teks);
     }
 
-    // Sementara, untuk tes jendela ini sendirian
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new PasienView().setVisible(true));
-    }
 }

@@ -29,21 +29,39 @@ public class DashboardView extends JFrame {
         JPanel menu = new JPanel(new GridLayout(0, 2, 15, 15));
         menu.setBackground(Color.WHITE);
 
+        // Menu khusus ADMIN
         if ("ADMIN".equalsIgnoreCase(user.getRole())) {
-            tambahTombol(menu, "Data Pasien", new PasienView());
-            tambahTombol(menu, "Pendaftaran", new PendaftaranView());
+
+            tambahTombolAksi(menu, "Data Pasien",
+                    () -> new PasienView(user).setVisible(true));
+
+            tambahTombolAksi(menu, "Pendaftaran",
+                    () -> new PendaftaranView(user).setVisible(true));
             tambahTombol(menu, "Laporan", new ReportView());
+
+            // Menu khusus RESEPSIONIS
         } else if ("RESEPSIONIS".equalsIgnoreCase(user.getRole())) {
-            tambahTombol(menu, "Data Pasien", new PasienView());
-            tambahTombol(menu, "Pendaftaran", new PendaftaranView());
+
+            tambahTombolAksi(menu, "Data Pasien",
+                    () -> new PasienView(user).setVisible(true));
+
+            tambahTombolAksi(menu, "Pendaftaran",
+                    () -> new PendaftaranView(user).setVisible(true));
+
+            // Menu khusus DOKTER
         } else if ("DOKTER".equalsIgnoreCase(user.getRole())) {
+
             String dokterUsername = (user.getUsername() == null || user.getUsername().isBlank())
                     ? "dokter01"
                     : user.getUsername();
-            tambahTombolAksi(menu, "Pemeriksaan",
-                    () -> new PemeriksaanDokterView(dokterUsername).setVisible(true));
+
+            tambahTombolAksi(menu, "Pemeriksaan", () -> {
+
+                new PemeriksaanDokterView(dokterUsername).setVisible(true);
+            });
         }
 
+        // Tombol Logout
         JButton btnLogout = new JButton("Logout");
         btnLogout.addActionListener(e -> {
             dispose();
@@ -58,6 +76,7 @@ public class DashboardView extends JFrame {
         add(btnLogout, BorderLayout.SOUTH);
     }
 
+    // Membuat tombol untuk membuka halaman JFrame
     private void tambahTombol(JPanel panel, String nama, JFrame halaman) {
         tambahTombolAksi(panel, nama, () -> {
             if (halaman != null) {
@@ -70,6 +89,7 @@ public class DashboardView extends JFrame {
         });
     }
 
+    // Membuat tombol dengan aksi tertentu
     private void tambahTombolAksi(JPanel panel, String nama, Runnable aksi) {
         JButton tombol = new JButton(nama);
         tombol.setFont(new Font("Arial", Font.BOLD, 14));
