@@ -37,4 +37,12 @@ public class ObatDao {
             ps.executeUpdate();
         }
     }
+
+        public void delete(int idObat) throws SQLException {
+        try (Connection c = DatabaseConnection.getConnection();
+            PreparedStatement ps = c.prepareStatement("DELETE FROM obat WHERE id_obat = ?")) {
+            ps.setInt(1, idObat);
+            ps.executeUpdate();
+        }
+    }
 }
