@@ -47,6 +47,7 @@ public class PemeriksaanDokterView extends JFrame {
 
         JButton btnSimpan = new JButton("Simpan"), btnUpdate = new JButton("Update"), btnHapus = new JButton("Hapus");
         JButton btnClear = new JButton("Bersihkan"), btnRefresh = new JButton("Refresh"), btnExport = new JButton("Export Resep TXT");
+        JButton btnResepView = new JButton("Buka Form Resep");
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         for (JButton b : new JButton[]{btnSimpan, btnUpdate, btnHapus, btnClear, btnRefresh, btnExport, btnResepView}) btns.add(b);
 
