@@ -61,6 +61,9 @@ public class ResepView extends JFrame {
         bawah.add(btnHapus);
         bawah.add(btnSimpan);
         bawah.add(lblTotal);
+        JButton btnKembali = new JButton("Kembali");
+        btnKembali.addActionListener(e -> dispose());
+        bawah.add(btnKembali);
 
         add(form, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
