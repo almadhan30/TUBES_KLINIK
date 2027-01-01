@@ -40,6 +40,8 @@ public class ObatView extends JFrame {
         JPanel tombol = new JPanel();
         tombol.add(btnSimpan);
         tombol.add(btnBaru);
+        JButton btnHapus = new JButton("Hapus");
+        tombol.add(btnHapus);
         JButton btnKembali = new JButton("Kembali");
         btnKembali.addActionListener(e -> dispose());
         tombol.add(btnKembali);
