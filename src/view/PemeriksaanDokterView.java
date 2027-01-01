@@ -21,6 +21,7 @@ public class PemeriksaanDokterView extends JFrame {
     };
     private final JTable table = new JTable(tableModel);
     private Integer selectedId = null;
+    private final JLabel lblAntrean = new JLabel("Antrean: 0");
 
     public PemeriksaanDokterView(String dokter) {
         this.usernameDokter = (dokter == null || dokter.isBlank()) ? "dokter01" : dokter;
@@ -36,6 +37,7 @@ public class PemeriksaanDokterView extends JFrame {
         JButton btnMuat = new JButton("Muat Pendaftaran"), btnPakai = new JButton("Isi ke Form");
         cmbPendaftaran.setPrototypeDisplayValue("REG-0001 | Nama Pasien Contoh Panjang");
         lookup.add(new JLabel("Antrean:")); lookup.add(cmbPendaftaran); lookup.add(btnMuat); lookup.add(btnPakai);
+        lookup.add(lblAntrean);
 
         JPanel form = new JPanel(new GridLayout(6, 2, 8, 6));
         form.setBorder(BorderFactory.createTitledBorder("Input Pemeriksaan"));
@@ -46,7 +48,7 @@ public class PemeriksaanDokterView extends JFrame {
         JButton btnSimpan = new JButton("Simpan"), btnUpdate = new JButton("Update"), btnHapus = new JButton("Hapus");
         JButton btnClear = new JButton("Bersihkan"), btnRefresh = new JButton("Refresh"), btnExport = new JButton("Export Resep TXT");
         JPanel btns = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        for (JButton b : new JButton[]{btnSimpan, btnUpdate, btnHapus, btnClear, btnRefresh, btnExport}) btns.add(b);
+        for (JButton b : new JButton[]{btnSimpan, btnUpdate, btnHapus, btnClear, btnRefresh, btnExport, btnResepView}) btns.add(b);
 
         JPanel stack = new JPanel(new BorderLayout(4, 4)); stack.add(lookup, BorderLayout.NORTH); stack.add(form, BorderLayout.CENTER);
         JPanel top = new JPanel(new BorderLayout()); top.add(stack, BorderLayout.CENTER); top.add(btns, BorderLayout.SOUTH);
@@ -75,6 +77,7 @@ public class PemeriksaanDokterView extends JFrame {
         btnCari.addActionListener(e -> cariData());
         btnReset.addActionListener(e -> { txtCari.setText(""); loadData(); });
         btnExport.addActionListener(e -> exportResepTxt());
+        btnResepView.addActionListener(e -> bukaResepView());
     }
 
     private void muatOpsiPendaftaran() {
@@ -82,6 +85,7 @@ public class PemeriksaanDokterView extends JFrame {
         try {
             List<String> opsi = pemeriksaanDao.cariOpsiPendaftaran();
             for (String s : opsi) cmbPendaftaran.addItem(s);
+            lblAntrean.setText("Antrean: " + opsi.size());
             if (!opsi.isEmpty()) terapkanPendaftaranTerpilih();
         } catch (RuntimeException ex) {
             JOptionPane.showMessageDialog(this, "Lookup pendaftaran belum bisa dimuat: " + ex.getMessage(), "Info", JOptionPane.INFORMATION_MESSAGE);
@@ -163,5 +167,12 @@ public class PemeriksaanDokterView extends JFrame {
     }
 
     private String str(Object v) { return v == null ? "" : v.toString(); }
+    private void bukaResepView() {
+        try {
+            new ResepView().setVisible(true);
+        } catch (Throwable ex) {
+            JOptionPane.showMessageDialog(this, "Form Resep belum bisa dibuka: " + ex.getMessage(), "Info", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
     public static void main(String[] args) { SwingUtilities.invokeLater(() -> new PemeriksaanDokterView("dokter01").setVisible(true)); }
 }
