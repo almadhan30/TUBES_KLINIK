@@ -36,6 +36,9 @@ public class PembayaranView extends JFrame {
         bawah.add(cmbMetode);
         bawah.add(btnBayar);
         bawah.add(btnBatal);
+        JButton btnKembali = new JButton("Kembali");
+        btnKembali.addActionListener(e -> dispose());
+        bawah.add(btnKembali);
 
         add(new JScrollPane(tabel), BorderLayout.CENTER);
         add(bawah, BorderLayout.SOUTH);
