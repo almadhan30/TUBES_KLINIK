@@ -39,9 +39,10 @@ public class ObatView extends JFrame {
         JButton btnBaru = new JButton("Baru");
         JPanel tombol = new JPanel();
         tombol.add(btnSimpan);
-        tombol.add(btnBaru);
         JButton btnHapus = new JButton("Hapus");
+        btnHapus.addActionListener(e -> hapus());
         tombol.add(btnHapus);
+        tombol.add(btnBaru);
         JButton btnKembali = new JButton("Kembali");
         btnKembali.addActionListener(e -> dispose());
         tombol.add(btnKembali);
@@ -95,6 +96,30 @@ public class ObatView extends JFrame {
             JOptionPane.showMessageDialog(this, "Isi nama, harga, dan stok dengan benar.");
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Gagal menyimpan: " + e.getMessage());
+        }
+    }
+
+        private void hapus() {
+        int i = tabel.getSelectedRow();
+        if (i < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih obat di tabel dulu.");
+            return;
+        }
+        Obat o = data.get(i);
+        if (JOptionPane.showConfirmDialog(this, "Hapus " + o.getNama() + "?", "Konfirmasi",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            dao.delete(o.getIdObat());
+            txtNama.setText("");
+            txtHarga.setText("");
+            txtStok.setText("");
+            muat();
+        } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+            JOptionPane.showMessageDialog(this, "Obat sudah dipakai di resep, tidak bisa dihapus.");
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal menghapus: " + e.getMessage());
         }
     }
 }
