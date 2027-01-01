@@ -52,8 +52,6 @@ public class DashboardView extends JFrame {
                     () -> new PasienView(user).setVisible(true));
             tambahTombolAksi(menu, "Pendaftaran",
                     () -> new PendaftaranView(user).setVisible(true));
-            tambahTombolAksi(menu, "Pendaftaran",
-                    () -> new PendaftaranView(user).setVisible(true));
 
             // Menu khusus DOKTER
         } else if ("DOKTER".equalsIgnoreCase(user.getRole())) {
@@ -64,10 +62,10 @@ public class DashboardView extends JFrame {
 
             tambahTombolAksi(menu, "Pemeriksaan", () -> {
                 new PemeriksaanDokterView(dokterUsername).setVisible(true);
-            tambahTombolAksi(menu, "Resep",
-                    () -> new ResepView().setVisible(true));
-            tambahTombolAksi(menu, "Data Obat",
-                    () -> new ObatView().setVisible(true));
+                tambahTombolAksi(menu, "Resep",
+                        () -> new ResepView().setVisible(true));
+                tambahTombolAksi(menu, "Data Obat",
+                        () -> new ObatView().setVisible(true));
             });
         }
 
